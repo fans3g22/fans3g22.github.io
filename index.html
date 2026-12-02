@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fans3g22 — Developer &amp; Embedded Networking Portfolio</title>
+  <meta name="description" content="Personal developer portfolio of fans3g22: open-source router firmware, Linux networking, DNS tooling, and automated build workflows." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: #26324a;
+      --text: #e6edf7;
+      --muted: #9aa9c1;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 72px 0 56px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08101c;
+      border: none;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    section { padding: 36px 0; }
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .project-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .stack-card h3 { font-size: 1.02rem; margin-bottom: 8px; color: var(--accent); }
+    .stack-card p { font-size: 0.94rem; color: var(--muted); }
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 36px; }
+      .nav-links { gap: 14px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">fans3g22<span>.dev</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> Open-Source &amp; Embedded Systems</div>
+      <h1>Hi, I&apos;m fans3g22 &mdash; Developer &amp; Embedded / Networking Enthusiast.</h1>
+      <p>
+        I build reproducible Linux router firmware workflows, custom DNS pipelines, and lightweight
+        automation tools using shell scripting and GitHub Actions.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">Explore Projects</a>
+        <a class="btn" href="https://github.com/fans3g22" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <div class="card">
+        <p>
+          My work focuses on practical Linux networking and embedded firmware customization. I enjoy
+          maintaining clean, automated build pipelines for OpenWrt and ImmortalWrt targets, tuning
+          local DNS resolution with MosDNS, and keeping router deployments reproducible and transparent
+          through version-controlled workflows.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Project</h2>
+      <article class="card">
+        <div class="project-header">
+          <a class="project-title" href="https://github.com/fans3g22/Redmi-AX6000-Openwrt" target="_blank" rel="noopener noreferrer">
+            Redmi-AX6000-Openwrt
+          </a>
+          <span class="tag">MIT License &bull; Shell</span>
+        </div>
+        <p>
+          Automated ImmortalWrt firmware build workflow tailored for the Redmi AX6000 router,
+          integrating custom feeds, Honk, and MosDNS for fast, reliable DNS routing and reproducible
+          CI-driven image generation.
+        </p>
+        <div class="tag-row">
+          <span class="tag">ImmortalWrt / OpenWrt</span>
+          <span class="tag">MosDNS</span>
+          <span class="tag">Honk</span>
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">Shell Scripting</span>
+        </div>
+      </article>
+    </section>
+
+    <section id="stack">
+      <h2 class="section-title">Tech Stack &amp; Focus Areas</h2>
+      <div class="grid">
+        <div class="card stack-card">
+          <h3>OpenWrt / ImmortalWrt</h3>
+          <p>Target configuration, feed integration, package selection, and custom firmware image builds.</p>
+        </div>
+        <div class="card stack-card">
+          <h3>Linux Networking &amp; DNS</h3>
+          <p>Routing tables, firewall rules, packet handling, and split-DNS architecture using MosDNS.</p>
+        </div>
+        <div class="card stack-card">
+          <h3>Shell &amp; GitHub Actions</h3>
+          <p>Reproducible CI/CD build pipelines, POSIX shell automation, and artifact publishing.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <span>&copy; 2026 fans3g22 &mdash; Built with static HTML &amp; CSS.</span>
+      <span>GitHub: <a href="https://github.com/fans3g22" target="_blank" rel="noopener noreferrer">github.com/fans3g22</a></span>
+    </footer>
+  </main>
+</body>
+</html>
